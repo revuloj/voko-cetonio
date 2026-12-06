@@ -29,12 +29,13 @@ email_part_([]) --> [].
 
 % FIXME: laŭ https://en.wikipedia.org/wiki/Email_address#Local-part
 % antaŭ @ estas permesataj ankaŭ: !#$%&'*+-/=?^_`{|}~;
-% sed . ne rajtas esti unue, unu-literaj  maldekstraj partoj permesitaj 
+% sed . ne rajtas esti unue, unu-literaj maldekstraj partoj permesitaj 
 % la parto post @ ankaŭ rajtas enhavi UTF-8-koditajn ne-Askiajn literojn
 % momente ni ne permesas tiajn retadresojn!
 
 email_char(0'_) --> "_", !.
 email_char(0'_) --> "-", !.
+email_char(0'+) --> "+", !.
 email_char(0'.) --> ".", !.
 email_char(C) --> digit(C).
 email_char(C) --> [C], {C >= 0'a, C =< 0'z}.
