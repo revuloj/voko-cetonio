@@ -168,7 +168,7 @@ write_entities([Name-Value|Tail]) :-
   atom_codes(AName,Name), 
   atom_codes(AValue,Value), 
   write_term(entity(AName,AValue),
-	[quoted(true),fullstop(true),nl(true)]),
+	  [quoted(true),quote_non_ascii(true),fullstop(true),nl(true)]),
   write_entities(Tail).
 write_entities([]).
 

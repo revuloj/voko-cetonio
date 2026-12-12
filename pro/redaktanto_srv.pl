@@ -4,6 +4,11 @@
     redk_listo/1 % text|json
     ]).
 
+/**
+ * La modulo servas la liston de redaktantoj. Ni uzas tion el la redaktoservo (afido) okaze,
+ * kiam la CGI-skripto ĉe reta-vortaro.de ne estas atingebla.
+ */
+
 :- use_module(library(dcg/basics)).
 :- use_module(library(debug)).
 :- use_module(library(http/http_json)).

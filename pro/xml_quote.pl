@@ -18,8 +18,6 @@
 :- encoding(utf8).
 :- use_module(spacoj).
 
-
-
 test(1,'Eĥoŝanĝo ĉiuĵaŭde').
 
 test(2,'Hans Christian Andersen, trad. Zamenhof kaj aliaj verkoj').
@@ -68,22 +66,24 @@ user:sgml_write_node_hook(content(Content),Out,_State) :-
 xml_unquote_cdata([],[]).
 
 xml_unquote_cdata([0'&|In],Quoted) :- !,
-    %nth0(N,In,0';),
-    %length(Entity,N),
-    append(Entity,[0';|Rest],In),
-    once((
-	unquote_char(Value,Entity)
-	;
-	atom_codes(Ent,Entity),
-	\+ memberchk(Ent,[amp,apos,lt,gt,quot]), % ne traduku HTML-unuojn	
-	entity(Ent,Val),
-	atom_length(Val,1), % traduku nur unuliterajn unuojn
-	atom_codes(Val,Value)
-	;
-	append([0'&|Entity],[0';],Value)
-    )),
-    xml_unquote_cdata(Rest,QuotedRest),!,
-    append(Value,QuotedRest,Quoted).
+  %nth0(N,In,0';),
+  %length(Entity,N),
+  % se ni trovis & en la komenco de la listo, ni
+  % traktos ĉion ĝis ; kiel literunuo (Entity)
+  append(Entity,[0';|Rest],In),
+  once((
+    unquote_char(Value,Entity)
+    ;
+    atom_codes(Ent,Entity),
+    \+ memberchk(Ent,[amp,apos,lt,gt,quot]), % ne traduku HTML-unuojn	
+    entity(Ent,Val),
+    atom_length(Val,1), % traduku nur unuliterajn unuojn
+    atom_codes(Val,Value)
+    ;
+    append([0'&|Entity],[0';],Value)
+  )),
+  xml_unquote_cdata(Rest,QuotedRest),!,
+  append(Value,QuotedRest,Quoted).
 
 xml_unquote_cdata([F|In],[F|Quoted]) :-
     xml_unquote_cdata(In,Quoted).

@@ -5,8 +5,8 @@ FROM ghcr.io/revuloj/voko-grundo/voko-grundo:${VERSION} AS grundo
 
 
 ##### staĝo 2: Nun ni kreos la propran procesumon por la redaktilo...
-#FROM swipl:stable
-FROM swipl:10.0.2
+FROM swipl:stable
+#FROM swipl:10.0.2
 LABEL Author=<diestel@steloj.de>
 
 # normale: master aŭ v1e ks, 'bin/eldono.sh kreo' metas tion de ekstere per --build-arg

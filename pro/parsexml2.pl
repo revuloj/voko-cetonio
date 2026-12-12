@@ -4,6 +4,8 @@
 	 is_dom/1
      ]).
 
+%%% ni ne uzas tiunĉi modulon momente..., vd. xml_quote.pl
+
 % http://binding-time.co.uk/wiki/index.php/Parsing_XML_with_Prolog
 % http://binding-time.co.uk/wiki/index.php/XML_Module
 
