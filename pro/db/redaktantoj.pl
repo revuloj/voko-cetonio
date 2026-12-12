@@ -78,7 +78,7 @@ editor_by_subid(SubId,Provider,Editor) :- % Oauth2 / OpenId Connect
 
 editor_by_email(Email,Editor) :-
     check_email(Email,EmailChecked),
-    format(atom(Sel1),'select red_id from retposhto where retposhto=''~w'';',[EmailChecked]),
+    format(atom(Sel1),'select red_id from retposhto where lower(retposhto)=''~w'';',[EmailChecked]),
     debug(db(redaktantoj),'~q',[Sel1]),
     sqlite_query(kontodb,Sel1,row(RedId)),
     format(atom(Sel2),'select red_id,nomo,retposhto from _redaktanto_poshto_unu where red_id=''~w'';',[RedId]),
@@ -176,7 +176,7 @@ editor_update_subid(Email,Provider,SubId) :-
     %% ĉe yahoo ĝi enhavas literojn! check_int(SubId),
     check_search(SubId),
     col_suffix(Provider,Sfx),
-    format(atom(Sel),'select red_id from retposhto where retposhto=''~w'';',[Email]),
+    format(atom(Sel),'select red_id from retposhto where lower(retposhto)=''~w'';',[Email]),
     debug(db(redaktantoj),'~q',[Sel]),
     sqlite_query(kontodb,Sel,row(RedId)),
     format(atom(Upd),'update redaktanto set subid_~w=''~w'' where red_id = ''~w'';',[Sfx,SubId,RedId]),

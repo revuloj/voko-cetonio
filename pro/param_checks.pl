@@ -34,7 +34,7 @@ email_part_([]) --> [].
 % momente ni ne permesas tiajn retadresojn!
 
 email_char(0'_) --> "_", !.
-email_char(0'_) --> "-", !.
+email_char(0'-) --> "-", !.
 email_char(0'+) --> "+", !.
 email_char(0'.) --> ".", !.
 email_char(C) --> digit(C).
