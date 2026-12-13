@@ -59,7 +59,7 @@ connect :-
 
 search_eo(Kion,Row) :-
     check_search(Kion),
-    format(atom(Query),'select kap,num,art,mrk from _kap where kap like ''~w%'' collate nocase order by kap collate nocase, num',[Kion]),
+    format(atom(Query),'select kap,coalesce(num,''''),art,mrk from _kap where kap like ''~w%'' collate nocase order by kap collate nocase, num',[Kion]),
      debug(sqlrevo,'query=~q',[Query]),
     sqlite_query(revodb,Query,Row).
 %    sqlite_disconnect().
@@ -67,7 +67,7 @@ search_eo(Kion,Row) :-
 search_eo_limit(Kion,Row,Limit) :-
     check_search(Kion),
     format(atom(Query),
-	   'select kap,num,art,mrk from _kap where kap like ''~w%'' order by kap collate nocase, num limit ''~d''',[Kion,Limit]),
+	   'select kap,coalesce(num,''''),art,mrk from _kap where kap like ''~w%'' order by kap collate nocase, num limit ''~d''',[Kion,Limit]),
     debug(sqlrevo,'query=~q',[Query]),
     sqlite_query(revodb,Query,Row).
 
@@ -92,7 +92,7 @@ search_trd_html(Kion,Html) :-
 
 art_trd(Artikolo,Lng,Tradukoj) :-
     check_search(Artikolo),
-    format(atom(Query),'select nodo.mrk,nodo.kap,nodo.num,traduko.trd from nodo left outer join traduko on traduko.mrk=nodo.mrk and traduko.lng=''~w'' where art = ''~w'';',[Lng,Artikolo]),
+    format(atom(Query),'select nodo.mrk,nodo.kap,coalesce(nodo.num,''''),traduko.trd from nodo left outer join traduko on traduko.mrk=nodo.mrk and traduko.lng=''~w'' where art = ''~w'';',[Lng,Artikolo]),
     debug(sqlrevo,'query=~q',[Query]),
     sqlite_query(revodb,Query,Tradukoj).
 
